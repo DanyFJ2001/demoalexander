@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alexander Cuenca — Legal Technology</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body, html {
+            font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            height: 500vh;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-logo {
+            font-size: 1.05rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-logo .dot { color: #4aa8ff; font-size: 0.9rem; }
+        .nav-logo .subtitle { color: #555; font-size: 0.72rem; letter-spacing: 2px; font-weight: 300; }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            font-size: 0.78rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a {
+            color: #888;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: #fff; }
+
+        .btn-demo {
+            background: #fff;
+            color: #000;
+            padding: 10px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .btn-demo:hover { transform: scale(1.05); }
+
+        /* HERO */
+        .hero-container {
+            position: sticky;
+            top: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .hero-container::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba(0,0,0,0.3) 0%,
+                rgba(0,0,0,0.0) 40%,
+                rgba(0,0,0,0.7) 100%
+            );
+            z-index: 11;
+            pointer-events: none;
+        }
+
+        canvas {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* TEXT OVERLAY */
+        .text-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 12;
+            pointer-events: none;
+        }
+
+        /* Todos los textos: bottom-left, como Orion exacto */
+        .scroll-text {
+            position: absolute;
+            bottom: 100px;
+            left: 50px;
+            opacity: 0;
+            will-change: opacity, transform;
+        }
+
+        /* Eyebrow — igual que "01 / CONSULTORÍA" en Orion */
+        .eyebrow {
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #4aa8ff;
+            margin-bottom: 14px;
+            font-weight: 400;
+        }
+
+        .slash { color: rgba(255,255,255,0.25); margin: 0 8px; }
+
+        /* Nombre grande — igual tamaño que "ORION" en la referencia */
+        .title-name {
+            font-size: clamp(4rem, 8vw, 7rem);
+            font-weight: 300;
+            line-height: 0.92;
+            letter-spacing: -1px;
+            color: #ffffff;
+        }
+
+        .title-name .gold {
+            color: #c9a96e;
+            font-style: italic;
+        }
+
+        /* Subtítulo tipo "LEGAL · TECHNOLOGY" */
+        .title-tagline {
+            margin-top: 10px;
+            font-size: 1.3rem;
+            font-weight: 300;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.45);
+        }
+
+        /* TEXT 3 ligeramente más grande para el reveal final */
+        #text-3 .title-name {
+            font-size: clamp(4.5rem, 9vw, 8rem);
+        }
+
+        /* SCROLL INDICATOR */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 13;
+            font-size: 0.62rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #666;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .scroll-indicator .arrow {
+            margin-top: 8px;
+            animation: bob 2s ease-in-out infinite;
+        }
+
+        @keyframes bob {
+            0%, 100% { transform: translateY(0); opacity: 0.6; }
+            50%       { transform: translateY(6px); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-logo">
+        <span class="dot">●</span>
+        Alexander Cuenca
+        <span class="subtitle">Legal Technology</span>
+    </div>
+    <div class="nav-links">
+        <a href="#">Nosotros</a>
+        <a href="#">LOPDP</a>
+        <a href="#">Datos</a>
+        <a href="#">DataGO</a>
+        <a href="#">Contacto</a>
+    </div>
+    <a href="#" class="btn-demo">Agendar consulta</a>
+</nav>
+
+<div class="hero-container">
+    <canvas id="hero-canvas"></canvas>
+
+    <div class="text-overlay">
+
+        <!-- TEXT 1: visible desde que carga la página -->
+        <div id="text-1" class="scroll-text">
+            <div class="eyebrow">01 <span class="slash">/</span> Consultoría</div>
+            <div class="title-name">
+                <span class="gold">Alexander</span><br>
+                Cuenca
+            </div>
+            <div class="title-tagline">Legal · Technology</div>
+        </div>
+
+        <!-- TEXT 2: aparece ~35% scroll -->
+        <div id="text-2" class="scroll-text">
+            <div class="eyebrow">02 <span class="slash">/</span> Innovación</div>
+            <div class="title-name">
+                Protección de<br>
+                Datos Personales
+            </div>
+            <div class="title-tagline">LOPDP · Ecuador</div>
+        </div>
+
+        <!-- TEXT 3: reveal final ~75% -->
+        <div id="text-3" class="scroll-text">
+            <div class="eyebrow">Dr. Alexander Cuenca <span class="slash">/</span> Fundador</div>
+            <div class="title-name">
+                <span class="gold">Alexander</span><br>
+                Cuenca
+            </div>
+            <div class="title-tagline" style="letter-spacing:5px; font-size:1rem;">
+                Doctor en Derecho · OrionX360
+            </div>
+        </div>
+
+    </div>
+
+    <div class="scroll-indicator">
+        Scroll para revelar
+        <div class="arrow">↓</div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const canvas  = document.getElementById('hero-canvas');
+        const ctx     = canvas.getContext('2d');
+        const text1   = document.getElementById('text-1');
+        const text2   = document.getElementById('text-2');
+        const text3   = document.getElementById('text-3');
+
+        canvas.width  = 1920;
+        canvas.height = 1080;
+
+        // 🚨 CAMBIA ESTE NÚMERO POR LA CANTIDAD EXACTA DE FRAMES 🚨
+        const frameCount   = 241;
+        const currentFrame = i => `frames/ezgif-frame-${i.toString().padStart(3, '0')}.jpg`;
+
+        const images = [];
+        const preloadImages = () => {
+            for (let i = 1; i <= frameCount; i++) {
+                images[i] = new Image();
+                images[i].src = currentFrame(i);
+            }
+        };
+
+        // Primer frame
+        const img = new Image();
+        img.src = currentFrame(1);
+        img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        preloadImages();
+
+        // Easing cúbico suave
+        const ease = (sf, a, b) => {
+            if (sf <= a) return 0;
+            if (sf >= b) return 1;
+            const t = (sf - a) / (b - a);
+            return t < 0.5 ? 2*t*t : -1+(4-2*t)*t;
+        };
+
+        const set = (el, op, ty) => {
+            el.style.opacity   = op;
+            el.style.transform = `translateY(${ty}px)`;
+        };
+
+        // Text 1 empieza visible
+        set(text1, 1, 0);
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop;
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            const sf = Math.max(0, Math.min(1, scrollTop / maxScroll));
+
+            // ── Canvas frame (tu lógica original, sin cambios) ──
+            const frameIndex = Math.min(frameCount - 1, Math.ceil(sf * frameCount));
+            requestAnimationFrame(() => {
+                if (images[frameIndex + 1]) {
+                    ctx.drawImage(images[frameIndex + 1], 0, 0, canvas.width, canvas.height);
+                }
+            });
+
+            // TEXT 1: visible desde 0, desaparece entre 20%–28%
+            const t1Out = ease(sf, 0.20, 0.28);
+            set(text1, 1 - t1Out, t1Out * -22);
+
+            // TEXT 2: entra 35%–43%, sale 54%–62%
+            const t2In  = ease(sf, 0.35, 0.43);
+            const t2Out = ease(sf, 0.54, 0.62);
+            set(text2, Math.max(0, t2In - t2Out), (1 - t2In) * 22 - t2Out * 18);
+
+            // TEXT 3: entra 75%–85%, queda hasta el final
+            const t3In = ease(sf, 0.75, 0.85);
+            set(text3, t3In, (1 - t3In) * 22);
+        });
+    });
+</script>
+</body>
+</html>
